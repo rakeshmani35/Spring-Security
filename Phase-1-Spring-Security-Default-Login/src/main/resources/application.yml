@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: Spring-Security-Default-Login
+
+  # Initially, leave the user configuration commented out.
+  # Spring Boot generates a password for the default user "user".
+  # To try a fixed user later, uncomment these lines:
+
+  security:
+     user:
+       name: admin
+       password: admin123
+       roles: ADMIN
+
+server:
+  port: 8080
