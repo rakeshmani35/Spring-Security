@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: Spring-Security-Internals
+  security:
+    user:
+      name: user
+      roles: USER
+      # No fixed password. Boot generates one at startup.
+      # For local repeatable tests, set SPRING_SECURITY_USER_PASSWORD.
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.boot.security.autoconfigure: WARN
