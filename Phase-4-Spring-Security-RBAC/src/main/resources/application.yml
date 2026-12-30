@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: Spring-Security-RBAC
+server:
+  port: 8080
+  address: ${SERVER_ADDRESS:127.0.0.1}
+logging:
+  level:
+    org.springframework.security: INFO # Change to DEBUG to trace security decisions locally
