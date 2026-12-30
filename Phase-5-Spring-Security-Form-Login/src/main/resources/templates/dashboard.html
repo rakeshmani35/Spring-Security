@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard | Session Lab</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><main class="shell dashboard">
+  <div class="topbar"><span class="eyebrow">SESSION LAB</span><form th:action="@{/logout}" method="post"><button class="secondary">Sign out</button></form></div>
+  <h1>Welcome, <span th:text="${username}">user</span></h1><p class="muted">Your current authenticated session.</p>
+  <section class="details">
+    <div><label>Authorities</label><strong th:text="${authorities}">ROLE_USER</strong></div>
+    <div><label>Idle timeout</label><strong><span th:text="${timeoutMinutes}">5</span> minutes</strong></div>
+    <div><label>Authentication</label><strong>Form login / HTTP session</strong></div>
+  </section>
+  <nav><a th:href="@{/api/me}">Identity API</a><a th:href="@{/api/session}">Session API</a><a th:href="@{/swagger-ui.html}">Swagger UI</a><a th:if="${admin}" th:href="@{/admin}">Admin page</a></nav>
+</main></body></html>

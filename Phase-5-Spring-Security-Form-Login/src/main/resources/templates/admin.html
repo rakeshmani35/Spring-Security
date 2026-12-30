@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin | Session Lab</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><main class="shell dashboard"><span class="eyebrow">ADMINISTRATION</span><h1>Admin page</h1><p class="muted">Only an authenticated user with ROLE_ADMIN can access this page.</p><nav><a th:href="@{/dashboard}">Dashboard</a><a th:href="@{/api/admin/status}">Admin API</a></nav></main></body></html>
