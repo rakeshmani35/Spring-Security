@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>JDBC dashboard</title><style>body{font-family:system-ui;max-width:650px;margin:3rem auto;padding:1rem;color:#17243a}a{color:#2157a2}li{margin:.7rem 0}button{padding:.6rem 1rem;cursor:pointer}</style></head>
+<body><h1>Welcome, <span th:text="${username}"></span></h1>
+<p>Authorities: <code th:text="${authorities}"></code></p>
+<ul><li><a th:href="@{/api/me}">Current identity</a></li><li><a th:href="@{/api/user}">User endpoint</a></li><li><a th:href="@{/api/admin}">Admin endpoint</a></li><li><a th:href="@{/swagger-ui/index.html}">Swagger UI</a></li></ul>
+<form method="post" th:action="@{/logout}"><button type="submit">Sign out</button></form>
+</body></html>

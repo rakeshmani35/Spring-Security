@@ -1,0 +1,21 @@
+name: security-jdbc-mysql
+services:
+  mysql:
+    image: mysql:8.4
+#    container_name: security-jdbc-mysql
+    environment:
+      MYSQL_DATABASE: security_db
+      MYSQL_USER: security_app
+      MYSQL_PASSWORD: "${DB_PASSWORD:-securitypass}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-rootpass}"
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - security_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  security_mysql_data:

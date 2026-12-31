@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JDBC login</title>
+<style>body{font-family:system-ui;background:#f2f5f9;margin:0;display:grid;place-items:center;min-height:100vh;color:#17243a}main{background:white;padding:2rem;width:min(320px,80vw);border-radius:12px;box-shadow:0 8px 30px #18344b15}label,input,button{display:block;width:100%;box-sizing:border-box}input{padding:.7rem;margin:.35rem 0 1rem;border:1px solid #b4c1d0;border-radius:5px}button{padding:.8rem;background:#2157a2;color:white;border:0;border-radius:5px;cursor:pointer}small{color:#52677b}.error{color:#a51b1b}</style></head>
+<body><main><h1>Sign in</h1><p>Spring Security · JDBC / MySQL</p>
+<p class="error" th:if="${param.error}">Invalid username or password, or account disabled.</p>
+<p th:if="${param.logout}">You have signed out.</p>
+<form th:action="@{/login}" method="post">
+<label for="username">Username</label><input id="username" name="username" required autocomplete="username">
+<label for="password">Password</label><input id="password" type="password" name="password" required autocomplete="current-password">
+<button type="submit">Sign in</button>
+</form></main></body></html>

@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: Spring-Security-JDBC-MySQL
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3308/security_db?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC}
+    username: ${DB_USER:security_app}
+    password: ${DB_PASSWORD:securitypass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  sql:
+    init:
+      mode: always
+
+  thymeleaf:
+    cache: false
+
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-and-stop
+      skip:
+        in-tests: false
+      start:
+        command: UP
+      #        skip: never # Always execute Compose startup, remove running containers at application stop.
+      stop:
+        command: DOWN
+      file: Phase-6-Spring-Security-JDBC-MySQL/compose.yaml
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 15m
+      cookie:
+        http-only: true
+        same-site: lax
+app:
+  demo-seed: ${DEMO_SEED:true}
+
+logging:
+  level:
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
