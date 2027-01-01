@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: Spring-Security-JPA-MySQL
+
+  datasource:
+    url: jdbc:mysql://localhost:${MYSQL_PORT:3307}/security_jpa_db?connectionTimeZone=UTC
+    username: security_app
+    password: ${MYSQL_PASSWORD:security_app_dev}
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update # learning only; use versioned migrations in production
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-and-stop
+      skip:
+        in-tests: true # Skip Compose startup in tests, but still stop containers at application stop.
+      start:
+        command: UP
+      #        skip: never # Always execute Compose startup, remove running containers at application stop.
+      stop:
+        command: DOWN
+      file: Phase-7-Spring-Security-JPA-MySQL/compose.yaml
+
+server:
+  port: ${SERVER_PORT:8080}
+  address: 127.0.0.1
+
+app:
+  demo:
+    seed-enabled: ${DEMO_SEED_ENABLED:true}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
